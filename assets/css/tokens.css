@@ -1,0 +1,107 @@
+/* ==========================================================================
+   ARUNS INTERIOR DESIGN — Design tokens
+   Single source of truth for colour, type, space, radius, depth and motion.
+   Components only ever reference these variables, never raw values.
+   ========================================================================== */
+
+:root {
+  /* ---- Colour: brand palette -------------------------------------------- */
+  --c-ink: #0d0d0c;          /* primary text, dark surfaces            */
+  --c-paper: #ffffff;        /* default canvas                         */
+  --c-sand: #ece4da;         /* warm neutral — contact, bands          */
+  --c-mist: #c9d7e6;         /* soft blue — pillars, menu              */
+  --c-clay: #c8644a;         /* terracotta accent — Indian earth tone  */
+  --c-sage: #adaa8a;         /* muted green — secondary cards          */
+  --c-stone: #8a8580;        /* neutral card block                     */
+  --c-teal: #1f7a74;         /* cursor / focus signal                  */
+
+  /* ---- Colour: semantic ------------------------------------------------- */
+  --c-text: var(--c-ink);
+  --c-text-muted: rgba(13, 13, 12, 0.62);
+  --c-text-on-dark: #f4efe8;
+  --c-text-on-dark-dim: rgba(244, 239, 232, 0.18);
+  --c-line: rgba(13, 13, 12, 0.14);
+  --c-focus: var(--c-teal);
+  --c-scrim: rgba(13, 13, 12, 0.42);
+
+  /* ---- Typography: families -------------------------------------------- */
+  --f-sans: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+
+  /* ---- Typography: scale (rem is fluid, see base.css) ------------------- */
+  --t-micro: 0.6875rem;      /* 11 — legal, indices                    */
+  --t-small: 0.8125rem;      /* 13 — body copy, captions               */
+  --t-body: 0.9375rem;       /* 15 — long paragraphs                   */
+  --t-lead: 2.4rem;          /* editorial paragraph                    */
+  --t-h3: 2.6rem;            /* card titles                            */
+  --t-h2: 5rem;              /* section headlines                      */
+  --t-h1: 3.7rem;            /* hero headline                          */
+  --t-display: 8.6rem;        /* giant serif words                      */
+  --t-logo: 2.8rem;
+
+  /* Tracking is size-specific: tighten as size grows, loosen when small */
+  --tr-display: -0.035em;
+  --tr-headline: -0.02em;
+  --tr-body: 0;
+  --tr-micro: 0.06em;
+
+  /* Leading tracks size inversely */
+  --lh-display: 0.86;
+  --lh-headline: 0.92;
+  --lh-lead: 1.1;
+  --lh-body: 1.5;
+
+  /* ---- Space ------------------------------------------------------------ */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4.5rem;
+  --s-9: 7rem;
+  --gutter: 1.25rem;          /* page edge margin                      */
+
+  /* ---- Radius ----------------------------------------------------------- */
+  --r-pill: 999px;
+  --r-sm: 0.5rem;
+  --r-md: 1rem;
+
+  /* ---- Depth / materials ----------------------------------------------- */
+  --blur-chrome: saturate(180%) blur(18px);
+  --blur-sheet: saturate(160%) blur(28px);
+  --shadow-sheet: 0 30px 80px -20px rgba(13, 13, 12, 0.35);
+
+  /* ---- Motion ----------------------------------------------------------- */
+  /* Critically-damped defaults (no overshoot); expo-out approximates a
+     damping 1.0 / response ~0.4 spring for scripted entrances. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);   /* mirror of ease-out */
+  --d-press: 100ms;
+  --d-fast: 240ms;
+  --d-base: 600ms;
+  --d-slow: 1100ms;
+
+  /* ---- Layers ----------------------------------------------------------- */
+  --z-content: 1;
+  --z-chrome: 40;
+  --z-menu: 60;
+  --z-sheet: 95;             /* modal task: above the brand chrome     */
+  --z-loader: 80;
+  --z-brand: 90;
+  --z-cursor: 100;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --t-lead: 1.6rem;
+    --t-h3: 2rem;
+    --t-h2: 2.9rem;
+    --t-h1: 2.45rem;
+    --t-display: 3.6rem;
+    --t-logo: 1.9rem;
+    --gutter: 1rem;
+  }
+}
